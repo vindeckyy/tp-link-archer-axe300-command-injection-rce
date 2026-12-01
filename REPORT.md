@@ -1,6 +1,6 @@
 # Archer AXE300 — Authenticated Remote Code Execution (CVE-class: command injection)
 
-> **Disclosure status.** Published publicly in this repository on **2026-10-24**, before the vendor was notified. Reported to TP-Link's Product Security Team at security@tp-link.com on **2026-10-26**. As of this update, TP-Link has published no fix, advisory, or CVE for this finding. The test was performed on the owner's own hardware with the owner's explicit permission
+> **Disclosure status.** Published publicly in this repository on **2026-10-24**, before the vendor was notified. Reported to TP-Link's Product Security Team at security@tp-link.com on **2026-10-26**. On **2026-11-30** TP-Link supplied a pre-release firmware build; the retest confirmed the fix and is recorded in [`RETEST.md`](RETEST.md). No CVE or public advisory had been published as of that date, and the pre-release image URL is not reproduced here. The test was performed on the owner's own hardware with the owner's explicit permission
 > and credentials, and the device was returned to its original state afterwards (§6).
 
 **Target:** `http://192.168.0.1/` — TP-Link Archer AXE300 (AXE16000 Quad-Band Wi-Fi 6E), hardware v1.0

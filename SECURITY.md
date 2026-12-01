@@ -2,11 +2,13 @@
 
 ## Status of this finding
 
-Published publicly in this repository on **2026-10-24**, before the vendor was notified. Reported to TP-Link's Product Security Team at security@tp-link.com on **2026-10-26**. As of this update, TP-Link has published no fix, advisory, or CVE for this finding.
+Published publicly in this repository on **2026-10-24**, before the vendor was notified. Reported to TP-Link's Product Security Team at security@tp-link.com on **2026-10-26**. On **2026-11-30** TP-Link supplied a pre-release firmware build, which we flashed and retested; the injection is fixed. See [`RETEST.md`](RETEST.md). No CVE or public advisory had been published as of that date.
 
-The Archer AXE300 does not appear in TP-Link's own command-injection advisory
+The Archer AXE300 still does not appear in TP-Link's own command-injection advisory
 ([FAQ 4935](https://www.tp-link.com/us/support/faq/4935/)), and no CVE covers this model or
-this code path.
+this code path. The fixed build is not yet on the public download page. The direct URL of the
+pre-release image is not published here; ask TP-Link's Product Security Team for the current
+fixed build.
 
 ## If you run the affected firmware
 
@@ -15,7 +17,7 @@ Speed Test** on the admin page. The flaw is in how the router builds the shell c
 that test; it is triggered by the `spdt_server` value sent to
 `/cgi-bin/luci/;stok=<token>/admin/speedtest?form=speedtest`.
 
-Until a firmware update is available:
+Until the fixed build is on the public download page:
 
 1. **Never expose the management interface to the internet.** Disable remote management and
    WAN-side administration.
@@ -27,12 +29,15 @@ Until a firmware update is available:
 5. **Check for the indicators** in [README § Detection and incident
    response](README.md#detection-and-incident-response) if you suspect the device has been
    accessed by someone else.
+6. **Update when TP-Link publishes the fixed build.** The pre-release fix was verified in
+   [`RETEST.md`](RETEST.md), but the public download page is the supported source.
 
 ## Reporting
 
-This finding is already public and has been reported to TP-Link. If you have found the same issue independently, or want to
+This finding is already public, was reported to TP-Link on 2026-10-26, and has a verified fix as of 2026-11-30. If you have found the same issue independently, or want to
 report a **different** issue in TP-Link firmware, contact the author through the repository's
-issue tracker or GitHub profile.
+issue tracker or GitHub profile. Please do not publish vendor pre-release images or private
+report threads.
 
 **If you are the vendor or a researcher at the vendor:** the report in
 [`REPORT.md`](REPORT.md) is complete enough to reproduce and to fix. The vulnerable code, the

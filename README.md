@@ -20,14 +20,16 @@ flaw is CWE-78 (OS command injection) in the vendor's LuCI model layer, present 
 TP-Link's own command-injection advisory.
 
 > **Disclosure status.**
-> Published publicly in this repository on **2026-10-24**, before the vendor was notified. The finding was then reported to TP-Link's Product Security Team at security@tp-link.com on **2026-10-26**. As of this update, TP-Link has published no fix, advisory, or CVE for this model or code path. The advisory summary is also filed as a pinned issue:
+> Published publicly in this repository on **2026-10-24**, before the vendor was notified. The finding was reported to TP-Link's Product Security Team at security@tp-link.com on **2026-10-26**. On **2026-11-30** TP-Link supplied a pre-release firmware build for verification. We flashed it and confirmed the reported injection is fixed; the evidence is in [`RETEST.md`](RETEST.md). The build has not yet appeared on the public download page, and no advisory or CVE has been published. The advisory summary is also filed as a pinned issue:
 > [#1 — Authenticated OS command injection (root RCE) in the ISP Speed Test](https://github.com/vindeckyy/tp-link-archer-axe300-command-injection-rce/issues/1).
 >
-> The test was performed on the owner's own hardware with the owner's explicit permission and
-> credentials. The device was returned to its original state afterwards — the verification is
-> recorded in [`REPORT.md`](REPORT.md) §6 and [`evidence/device-state-after.txt`](evidence/device-state-after.txt).
+> The direct URL of the pre-release build is deliberately not reproduced here. Ask TP-Link's Product Security Team for the current fixed build, or wait for the public release.
+>
+> Both tests were performed on the owner's own hardware with the owner's explicit permission and
+> credentials. The device was returned to its original state after the first test, as recorded in
+> [`REPORT.md`](REPORT.md) §6 and [`evidence/device-state-after.txt`](evidence/device-state-after.txt).
 
-**Author:** [@vindeckyy](https://github.com/vindeckyy) · **Date:** October 2026 · **License:** MIT (code), see [LICENSE](LICENSE)
+**Author:** [@vindeckyy](https://github.com/vindeckyy) · **Date:** October 2026 (fix verification added December 2026) · **License:** MIT (code), see [LICENSE](LICENSE)
 
 **Legal notice:** Authorized research on hardware you own. No warranty, no liability, no
 authorization to reach devices you do not own. Read the full
@@ -115,12 +117,12 @@ sftpadmin:x:1001:0:sftpadmin:/var:/bin/false
 |---|---|
 | **Affected model** | Archer AXE300 / AXE16000, hardware **V1** (V1.6 and V1.8 ship the same firmware) |
 | **Affected firmware** | 1.0.11 Build 20241115 rel.76431(5553) — and, as far as verified, earlier builds on the same code path |
-| **Latest available firmware** | 1.0.11 Build 20241115, published 2024-12-05. **There is no fixed firmware for this model.** |
-| **Fixed by the vendor?** | **No.** The AXE300 does not appear in TP-Link's advisory [FAQ 4935](https://www.tp-link.com/us/support/faq/4935/), which lists the fixed builds for Archer BE230, BE3600, AXE75, AX73 and Deco BE25 |
+| **Latest public firmware** | 1.0.11 Build 20241115, published 2024-12-05. Vulnerable. |
+| **Fixed firmware** | **Yes, in a pre-release build:** 1.0.11 Build 20261120 rel.25008(5553), supplied by TP-Link on 2026-11-30 and verified to fix this injection. Not yet on the public download page, and the model is not yet in [FAQ 4935](https://www.tp-link.com/us/support/faq/4935/). See [`RETEST.md`](RETEST.md). |
 | **Who is exposed** | Anyone whose admin web UI credential is known, phished, reused, or brute-forced |
 | **Not exposed** | Anyone without the admin credential — the endpoint is behind a valid session, and the unauthenticated admin API returns empty bodies |
 
-The 1.0.11 release note says "Enhanced system security". The injection is still there.
+The 1.0.11 release note says "Enhanced system security". The injection is still there. On the fixed pre-release build the same payloads produce no command execution, as recorded in [`RETEST.md`](RETEST.md).
 
 **Check yourself in ten seconds.** Log in to the router, open **Advanced → Network → Internet →
 Speed Test**, and watch what happens when a URL is submitted: the request field `spdt_server`
@@ -459,7 +461,7 @@ TP-Link's consolidated advisory for the 2026 family is
 (last updated 2026-09-18). It states: *"Each CVE represents a distinct OS command injection
 issue in a separate code path, and is therefore tracked under an individual CVE ID."*
 
-**The Archer AXE300 is not listed there, and no fixed firmware for it exists.**
+**The Archer AXE300 is not listed there as of this update. A fixed pre-release build exists, and the verification is in [`RETEST.md`](RETEST.md).**
 
 ---
 
@@ -481,7 +483,7 @@ issue in a separate code path, and is therefore tracked under an individual CVE 
    permission from executables and from scripts that root executes (cron, hotplug, init).
 6. **Do not return stored credentials to the browser in cleartext** (the syslog SMTP case).
 
-**Until a firmware update exists**
+**Until the fixed build reaches the public download page**
 
 - Restrict admin access to the LAN, and never expose the management interface to the
   internet.
@@ -543,15 +545,16 @@ Arbitrary commands as `uid=0(root)`: read and modify all configuration including
 credentials, intercept and alter all LAN traffic, install persistence, or brick the device.
 
 **Which firmware versions are affected?**
-At least 1.0.11 Build 20241115, which is the latest published US firmware for Archer AXE300
+At least 1.0.11 Build 20241115, which was the latest published US firmware for Archer AXE300
 V1. The vulnerable code path is the same `sys.fork_call` pattern found across the vendor's LuCI
-model layer. No fixed firmware exists for this model.
+model layer. The fix was verified in pre-release build 1.0.11 Build 20261120 rel.25008(5553),
+as recorded in [`RETEST.md`](RETEST.md).
 
 **Has TP-Link been notified?**
-Yes. The repository was published on 2026-10-24, before the vendor was notified. The report was then sent to TP-Link's Product Security Team at security@tp-link.com on 2026-10-26. TP-Link's own advisory for the equivalent class on other models is FAQ 4935.
+Yes. The repository was published on 2026-10-24, before the vendor was notified. The report was sent to TP-Link's Product Security Team at security@tp-link.com on 2026-10-26. TP-Link responded with a pre-release build on 2026-11-30 and asked for a retest; the result is in [`RETEST.md`](RETEST.md). TP-Link's own advisory for the equivalent class on other models is FAQ 4935.
 
 **Is there a CVE for this?**
-Not as of this update. No CVE has been assigned or published, and the AXE300 is absent from TP-Link's advisory list. The report asks TP-Link whether it will assign one. The reproduction in [`REPORT.md`](REPORT.md) is complete.
+Not as of this update. No CVE has been assigned or published, and the AXE300 is absent from TP-Link's advisory list. TP-Link said it would discuss CVE assignment once the fix was verified; the verification is complete. The original reproduction is in [`REPORT.md`](REPORT.md) and the fix verification is in [`RETEST.md`](RETEST.md).
 
 **How do I check whether my device is vulnerable without exploiting it?**
 Open **Advanced → Network → Internet → Speed Test** and read the request in your browser's
@@ -610,7 +613,8 @@ it explains why "free some CPU" is not the lever it appears to be on this hardwa
 
 | Path | Contents |
 |---|---|
-| [`REPORT.md`](REPORT.md) | The technical report: vulnerable code, both proof methods, impact, remediation, negative results, and the device cleanup record |
+| [`REPORT.md`](REPORT.md) | The original technical report: vulnerable code, both proof methods, impact, remediation, negative results, and the device cleanup record |
+| [`RETEST.md`](RETEST.md) | Fix verification on the TP-Link pre-release build: before/after evidence, flash details, payload variants, and scope limits |
 | [`poc/axe300_spdt_poc.py`](poc/axe300_spdt_poc.py) | Standalone proof of concept. Speaks the router's own JSON API (RSA-encrypted password, AES-CBC encrypted body, RSA signature) and proves the injection with a timing oracle or an arbitrary command |
 | [`evidence/vulnerable-spdt.lua.txt`](evidence/vulnerable-spdt.lua.txt) | The extracted vulnerable Lua source and the client-side code that reaches it |
 | [`evidence/session-auth-requirement.txt`](evidence/session-auth-requirement.txt) | The API handshake the PoC depends on, with all live values redacted |

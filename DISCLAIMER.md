@@ -1,7 +1,7 @@
 # Legal Disclaimer and Terms of Use
 
 **Project:** `tp-link-axe300-rce-findings`
-**Last updated:** October 2026
+**Last updated:** December 2026
 
 > **Read this before using this repository.** This document is a risk notice and terms of use,
 > not legal advice. No disclaimer can guarantee complete legal protection. If you need legal
@@ -62,10 +62,7 @@ test on a device that is your only path to the internet for yourself or anyone e
 
 ## 7. Disclosure and reporting
 
-The findings here have **not** been reported to the vendor. If you find a bug that affects
-other users, responsible disclosure means telling the vendor first and giving them a
-reasonable window to ship a fix, before publishing details. Do not publish this Repository or
-its contents publicly without considering that decision.
+The findings here were reported to TP-Link's Product Security Team on **2026-10-26**. TP-Link supplied a pre-release firmware build on **2026-11-30**, and we verified the fix that day; see [`RETEST.md`](RETEST.md). The direct URL of that pre-release image is intentionally not reproduced in this Repository, and no public advisory or CVE had been issued at the time of writing. If you find a bug that affects other users, give the vendor a reasonable window to ship a fix before publishing details. Do not publish vendor pre-release material or private report threads.
 
 ## 8. No affiliation
 
